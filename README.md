@@ -47,3 +47,7 @@ It is a teaching machine, not a forecast.
 `npm test` checks the economy. `npm run test:browser` clicks through the game on five screen sizes (needs Playwright). To publish, push to `main`. There is no build step.
 
 Fonts: Hammersmith One, Cabin, Old Standard TT, UnifrakturCook, all under the SIL Open Font License.
+
+## The start page
+
+`index.html` is the start page: what this is, how to use it, then Start. The project itself is `play.html` beside it. The start page is written by [`start/make.mjs`](https://github.com/amogh-code/amogh-code.github.io/tree/main/start) in the home page repo, so change it there. Links with a `?` or `#` skip straight to `play.html`.
