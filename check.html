@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does it hold water? Money from nothing</title>
+<meta name="description" content="The economy behind the game, checked live against published results and real American data.">
+<meta name="author" content="Amogh Sai Krishnan">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/check.css">
+</head>
+<body>
+<header><a class="word back" href="./">Back to the tap</a><h1>Does it hold water?</h1><p id="score">Checking.</p></header>
+<main id="checks">
+  <figure class="wide"><h2>The 1980s, again</h2><canvas id="volcker"></canvas><figcaption id="c-volcker"></figcaption></figure>
+  <figure><h2>One point more interest</h2><canvas id="hike"></canvas><figcaption id="c-hike"></figcaption></figure>
+  <figure><h2>Timid or firm</h2><canvas id="taylor"></canvas><figcaption id="c-taylor"></figcaption></figure>
+  <figure><h2>The price of calm</h2><canvas id="sacrifice"></canvas><figcaption id="c-sacrifice"></figcaption></figure>
+  <figure><h2>The books</h2><b class="huge" id="n-books">…</b><figcaption id="c-books"></figcaption></figure>
+  <figure class="wide"><h2>Same luck, four governors</h2><canvas id="styles"></canvas><figcaption id="c-styles"></figcaption></figure>
+</main>
+<section id="fold">
+  <details><summary>How it works</summary>
+    <p>Each month the game moves money between five sets of books: people, banks, the state, the central bank and abroad. Every payment is written twice, so nothing leaks.</p>
+    <p>Jobs and prices follow a small model of America, estimated by Rudebusch and Svensson on 1961 to 1996. Interest works on spending first and on prices much later.</p>
+    <p>People expect your target if they trust you, and last year’s prices if they don’t. Once prices race, a second model takes over: Cagan’s, from the German inflation of the 1920s. People flee money, so prices outrun the printing.</p>
+    <p>Bank runs, house prices, the currency, state debt and your boss’s temper follow simple rules of our own, tuned so that each disaster has its usual cause.</p>
+    <p>At the end, the game replays your months with one decision removed at a time and the same luck. The one that costs you most is your fatal move.</p>
+  </details>
+  <details><summary>Where it is wrong</summary>
+    <p>It is a teaching machine, not a forecast. Nobody should set a real interest rate with it.</p>
+    <p>One country, one kind of worker, one bank. Real panics start in one place and spread.</p>
+    <p>A higher rate lowers prices less here than the average study finds.</p>
+    <p>In the 1980s check, two dials were set to fit: how much people trusted the Fed, and the size of the oil shock. Peak unemployment comes out too low.</p>
+    <p>The history rooms start from rounded real numbers. What follows is the model’s story, not a re-enactment.</p>
+    <p>People who study money still disagree about parts of this, above all what printing does when prices are calm.</p>
+  </details>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://www.bankofengland.co.uk/quarterly-bulletin/2014/q1/money-creation-in-the-modern-economy">Bank of England, 2014</a>. Loans make deposits.</li>
+    <li><a href="https://www.nber.org/chapters/c7417.pdf">Rudebusch and Svensson, 1999</a>. Jobs, prices and interest.</li>
+    <li><a href="https://fraser.stlouisfed.org/files/docs/historical/frbrich/wp/frbrich_wp79-5.pdf">Cagan’s money demand, reviewed</a>. How people flee money.</li>
+    <li><a href="https://www.ijcb.org/journal/v9n4/transmission-lags-monetary-policy-meta-analysis">Havranek and Rusnak, 2013</a>. 67 studies of how long interest takes.</li>
+    <li><a href="https://www.nber.org/chapters/c8332.pdf">Ball, 1994</a>. What bringing prices down costs.</li>
+    <li><a href="https://www.bcci.bg/resources/files/hanke-krus-hyperinflation-table.pdf">Hanke and Krus</a>. The table of hyperinflations.</li>
+    <li><a href="https://www.nber.org/papers/w15512">Schularick and Taylor, 2009</a>. Credit booms and crashes.</li>
+    <li><a href="https://nber.org/papers/w31048">Jiang and others, 2023</a>. Rate rises and thin banks.</li>
+    <li><a href="https://ideas.repec.org/p/kof/wpskof/06-143.html">Dreher, de Haan and Sturm</a>. When governors get fired.</li>
+    <li><a href="https://www.federalreservehistory.org/essays/anti-inflation-measures">Volcker</a>, <a href="https://www.federalreservehistory.org/essays/great-depression">the Great Depression</a>, <a href="https://www.federalreserve.gov/newsevents/testimony/barr20230328a.htm">Silicon Valley Bank</a>, <a href="https://en.wikipedia.org/wiki/1997_Asian_financial_crisis">Thailand 1997</a>, <a href="https://en.wikipedia.org/wiki/1998%E2%80%932002_Argentine_great_depression">Argentina 2001</a>, <a href="https://www.pbs.org/wgbh/commandingheights/shared/minitext/ess_germanhyperinflation.html">Germany 1923</a>.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Phillips_Machine">Bill Phillips’ water machine, 1949</a>. The look, and the idea.</li>
+    <li>US prices, interest and unemployment: FRED series CPIAUCSL, TB3MS and UNRATE.</li>
+  </ul></details>
+</section>
+<now-you-know>
+  <p>Raising interest hits jobs first and prices last.</p>
+  <p>Calm prices had a price. By late 1982, one American worker in ten had no job.</p>
+  <p>In 1949 an engineer ran a whole economy on coloured water.</p>
+</now-you-know>
+<script type="module" src="js/check-page.js"></script>
+<script src="https://amogh-code.github.io/signature.js" defer></script>
+</body>
+</html>

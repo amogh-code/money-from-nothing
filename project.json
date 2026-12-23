@@ -1,0 +1,111 @@
+{
+  "title": "Money from nothing",
+  "words": "Print money",
+  "what": [
+    "You run a central bank until something breaks. A glass machine full of ink stands for a whole country's money, and you hold a tap that is joined to nothing.",
+    "Pour too much and the town floods. Pour too little and it freezes. It is a place to learn how money works by breaking it."
+  ],
+  "pictures": [
+    {
+      "src": "shots/tap.jpg",
+      "say": "The tap makes money. The town lives on it."
+    },
+    {
+      "src": "shots/run.jpg",
+      "say": "2008. The glass cracks and the queue forms."
+    },
+    {
+      "src": "shots/freeze.jpg",
+      "say": "1933. Prices fall and everything freezes."
+    },
+    {
+      "src": "shots/hot.jpg",
+      "say": "Too much money. It leaves the glass."
+    },
+    {
+      "src": "shots/card.jpg",
+      "say": "Every run ends with your own banknote."
+    }
+  ],
+  "use": [
+    "Press the tap. Money appears.",
+    "Drag the tap over the banks, the people, the state or foreign money. Each one breaks in its own way.",
+    "Turn the wheel to raise or lower interest. It works slowly, so act early.",
+    "When it breaks, go back to the month that broke it and try again.",
+    "Press Try history to walk into 1923, 1933, 1979, 1997, 2001 or 2008 and fix it.",
+    "In a hurry? Press Watch it break."
+  ],
+  "built": [
+    "The economy came first. Every payment is written twice, so no money leaks by mistake.",
+    "Jobs and prices follow a model estimated on America. When prices race, a second model from the German inflation of the 1920s takes over.",
+    "The machine is drawn after Bill Phillips' water computer from 1949, which ran an economy on coloured water. The people are drawn in the style of 1930s picture statistics.",
+    "At the end it replays your run with each decision removed, on the same luck, to find the fatal one.",
+    "Tests play the whole game on five screen sizes, and check that every crisis is lost by doing nothing and won by the right move."
+  ],
+  "stack": [
+    {
+      "name": "Plain JavaScript",
+      "why": "runs the whole economy in your browser, with nothing to install"
+    },
+    {
+      "name": "Canvas",
+      "why": "draws the glass, the ink and the hundred people"
+    },
+    {
+      "name": "Web Audio",
+      "why": "makes the water, bell and breaking glass from noise"
+    },
+    {
+      "name": "GitHub Pages",
+      "why": "serves the files, there is no server"
+    }
+  ],
+  "research": [
+    {
+      "text": "Banks make money by lending, and repaying destroys it. So the game's banks do both every month.",
+      "source": "Bank of England, Money creation in the modern economy, 2014",
+      "url": "https://www.bankofengland.co.uk/quarterly-bulletin/2014/q1/money-creation-in-the-modern-economy"
+    },
+    {
+      "text": "A small model of American jobs, prices and interest. It drives everyday months in the game.",
+      "source": "Rudebusch and Svensson, Policy rules for inflation targeting, 1999",
+      "url": "https://www.nber.org/chapters/c7417.pdf"
+    },
+    {
+      "text": "In fast inflation people flee money, so prices outrun the printing. This takes over once prices race.",
+      "source": "Money demand in hyperinflation, after Cagan 1956",
+      "url": "https://fraser.stlouisfed.org/files/docs/historical/frbrich/wp/frbrich_wp79-5.pdf"
+    },
+    {
+      "text": "67 studies of what one point of interest does. The game is checked against their average, and is too gentle.",
+      "source": "Havranek and Rusnak, Transmission lags of monetary policy, 2013",
+      "url": "https://www.ijcb.org/journal/v9n4/transmission-lags-monetary-policy-meta-analysis"
+    },
+    {
+      "text": "What it costs to bring prices down. The game's cost comes out close to America's in the 1980s.",
+      "source": "Ball, What determines the sacrifice ratio, 1994",
+      "url": "https://www.nber.org/chapters/c8332.pdf"
+    },
+    {
+      "text": "The table of the worst inflations. The game calls it hyperinflation at 50% a month, as they do.",
+      "source": "Hanke and Krus, World hyperinflations",
+      "url": "https://www.bcci.bg/resources/files/hanke-krus-hyperinflation-table.pdf"
+    },
+    {
+      "text": "An engineer's economy made of coloured water. The look and the idea come from it.",
+      "source": "Bill Phillips' water machine, 1949",
+      "url": "https://en.wikipedia.org/wiki/Phillips_Machine"
+    }
+  ],
+  "limits": [
+    "It teaches. It does not forecast.",
+    "Bank runs, currency crashes and politics follow our own simple rules, not a published model.",
+    "Higher interest lowers prices less here than the average study finds.",
+    "The history rooms start from rounded real numbers. What happens next is the model's story."
+  ],
+  "know": [
+    "Most money is made by ordinary banks, when they lend.",
+    "When a loan is paid back, that money stops existing.",
+    "In Hungary in 1946, prices doubled every 15 hours."
+  ]
+}

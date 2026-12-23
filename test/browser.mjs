@@ -1,0 +1,29 @@
+// Real clicks and drags in a real browser. Needs playwright. Run: npm run test:browser (WIDTH=844 plays one size)
+import { createRequire } from 'node:module'; import { execSync } from 'node:child_process'; import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import assert from 'node:assert/strict'; import { fileURLToPath } from 'node:url';
+const need = createRequire(import.meta.url); let pw; try { pw = need('playwright'); } catch { pw = need(execSync('npm root -g').toString().trim() + '/playwright'); }
+const root = fileURLToPath(new URL('..', import.meta.url)), type = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.json': 'application/json' };
+const srv = http.createServer((q, r) => { let p = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (p.endsWith('/')) p += 'index.html'; if (!fs.existsSync(p)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': type[path.extname(p)] || 'text/plain' }); r.end(fs.readFileSync(p)); }).listen(0);
+const base = `http://localhost:${srv.address().port}/`, browser = await pw.chromium.launch(), errors = []; let passed = 0;
+async function page(w, h, url = '?test&silent&luck=5', touch = false) { const c = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: touch }), p = await c.newPage(); p.on('pageerror', e => errors.push(e.message)); await p.route(/amogh-code\.github\.io/, r => r.fulfill({ contentType: 'text/javascript', body: '' })); await p.goto(base + url); await p.waitForFunction(() => window.game || !location.search.includes('test')); await p.waitForTimeout(250); return p; }
+const ok = (n, f) => Promise.resolve(f()).then(() => { passed++; console.log('ok', n); }, e => { console.log('NOT OK', n, e.message.split('\n')[0]); process.exitCode = 1; });
+const mid = async (p, s) => { const b = await p.locator(s).boundingBox(); return [b.x + b.width / 2, b.y + b.height / 2]; };
+const drag = async (p, s, dx, dy) => { const [x, y] = await mid(p, s); await p.mouse.move(x, y); await p.mouse.down(); await p.mouse.move(x + dx / 2, y + dy / 2, { steps: 5 }); await p.mouse.move(x + dx, y + dy, { steps: 5 }); await p.mouse.up(); };
+
+await Promise.all([[1440, 900], [1024, 700], [390, 844], [360, 640], [844, 390]].filter(([w]) => !process.env.WIDTH || +process.env.WIDTH === w).map(async ([w, h]) => {
+  const at = `${w}x${h}`, p = await page(w, h), g = f => p.evaluate(f);
+  await ok(`${at} first press opens the tap`, async () => { await p.mouse.click(...await mid(p, '#tap')); assert.deepEqual(await g(() => [game.ctl.flow, game.mode]), [1, 'term']); });
+  await ok(`${at} dragging moves the tap`, async () => { const step = await g(() => game.scene.L.tapXs[2] - game.scene.L.tapXs[1]); await drag(p, '#tap', step, 0); assert.equal(await g(() => game.ctl.tap), 'state'); await g(() => game.settle(1)); });
+  await ok(`${at} pulling down opens it wider`, async () => { await drag(p, '#tap', 0, 34); assert.equal(await g(() => game.ctl.flow), 3); });
+  await ok(`${at} every button can be pressed`, async () => { for (const s of ['#less', '#more', '#up', '#down', '#speed', '#pause', '#pause']) await p.click(s, { timeout: 1500 }); assert.equal(await g(() => game.ctl.rate), 3.5); });
+  await ok(`${at} turning the wheel changes interest`, async () => { const b = await p.locator('#wheel').boundingBox(), cx = b.x + b.width / 2, cy = b.y + b.height / 2, r = b.width * 0.38; await p.mouse.move(cx + r, cy); await p.mouse.down(); for (let a = 0; a <= 2; a += 0.2) await p.mouse.move(cx + r * Math.cos(a), cy + r * Math.sin(a)); await p.mouse.up(); assert.ok(await g(() => game.ctl.rate) > 5); });
+  await ok(`${at} it breaks, and the card shows`, async () => { await g(() => { game.setRate(3); game.setFlow(3); game.skip(120); game.settle(1); }); assert.equal(await g(() => game.over), 'flood'); await p.waitForSelector('#end:not([hidden])', { timeout: 6000 }); assert.equal(await p.textContent('#fate'), 'Hyperinflation'); });
+  await ok(`${at} go back to the fatal month`, async () => { await p.click('#rewind'); const [t, over] = await g(() => [game.S.t, game.over]); assert.ok(t < 30 && !over); });
+  await ok(`${at} history opens and a room starts`, async () => { await p.click('#years'); await p.locator('#rooms button').nth(1).click(); assert.equal(await g(() => game.mode), 'room'); await g(() => { game.setTap(0); game.setRate(0); game.setFlow(1); game.skip(30); }); assert.equal(await g(() => game.over), 'won'); await p.waitForSelector('#end:not([hidden])'); assert.equal(await p.textContent('#fate'), 'You fixed it.'); });
+  await ok(`${at} nothing sticks out sideways`, async () => assert.ok(await g(() => document.documentElement.scrollWidth <= innerWidth)));
+  await p.context().close();
+}));
+await ok('keyboard only', async () => { const p = await page(1200, 800); await p.focus('#tap'); await p.keyboard.press('Enter'); await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowDown'); await p.focus('#wheel'); await p.keyboard.press('ArrowUp'); assert.deepEqual(await p.evaluate(() => [game.ctl.flow, game.ctl.tap, game.ctl.rate]), [3, 'state', 3.75]); });
+await ok('the demo breaks by itself in under 40 seconds', async () => { const p = await page(1200, 800, '?silent'); await p.click('#demo'); await p.waitForSelector('#end:not([hidden])', { timeout: 40000 }); assert.equal(await p.textContent('#fate'), 'Hyperinflation'); await p.click('#again'); assert.ok(await p.evaluate(() => document.body.classList.contains('idle'))); });
+await ok('the checks finish', async () => { const p = await page(1200, 800, 'check.html'); await p.waitForSelector('body[data-done]', { timeout: 30000 }); assert.match(await p.textContent('#score'), /5 of 6/); });
+await ok('no errors anywhere', () => assert.deepEqual(errors, []));
+console.log(passed, 'passed'); await browser.close(); srv.close();

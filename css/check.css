@@ -1,0 +1,10 @@
+body { background: var(--panel); padding: 28px clamp(16px, 4vw, 48px) 110px; max-width: 1240px; margin: auto; user-select: text; }
+main#checks { position: static; overflow: visible; user-select: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+header { margin-bottom: 30px; } h1 { font: 400 clamp(44px, 7.4vw, 100px)/1 var(--big); letter-spacing: -.015em; margin-top: 26px; } #score { font: 400 24px/1.2 var(--big); margin-top: 10px; }
+.back { display: inline-grid; place-items: center; text-decoration: none; }
+figure { background: var(--pale); border: 3px solid var(--line); border-radius: 16px; padding: 20px 22px 18px; margin: 0; } .wide { grid-column: 1 / -1; }
+figure h2 { font: 400 27px/1.1 var(--big); margin-bottom: 8px; } figure canvas { width: 100%; height: 210px; display: block; } .wide canvas { height: 270px; } #styles { height: 190px; }
+figcaption { margin-top: 10px; font-size: 17px; } figcaption::before { content: "✓"; display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: 8px; border-radius: 50%; background: var(--line); color: #fff; font: 700 14px/1 sans-serif; } figcaption.off::before { content: "~"; background: #fff; color: var(--line); outline: 2px solid var(--line); }
+.huge { display: grid; place-items: center; height: 210px; font: 400 clamp(60px, 9vw, 118px)/1 var(--big); color: var(--ink); }
+#fold { margin: 34px 0 44px; } details { border-top: 3px solid var(--line); } details:last-child { border-bottom: 3px solid var(--line); } summary { font: 400 26px/1 var(--big); padding: 20px 0; cursor: pointer; } details p, details li { max-width: 66ch; margin: 0 0 12px; } details ul { padding-left: 20px; padding-bottom: 14px; }
+@media (max-width: 760px) { main#checks { grid-template-columns: 1fr; } }
