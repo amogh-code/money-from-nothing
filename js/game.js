@@ -84,7 +84,7 @@ const did = g => { const v = g.items[g.items.length - 1].v, i = v => TANK[v] || 
 let fatal = null;
 function card() {
   if (!over) return; const B = BREAKS[over], won = over === 'won', late = over === 'late'; body.classList.remove('demo'); tuck(false); const end = $('end'); end.hidden = false; end.scrollTop = 0; $('real').hidden = false;
-  $('fate').textContent = won ? 'You fixed it.' : late ? 'Too slow.' : B.name; $('why').textContent = won ? room.learned : late ? 'Prices never came down. Someone else got the job.' : B.why;
+  $('fate').textContent = won ? 'You fixed it.' : late ? 'Too slow.' : B.name; $('why').textContent = won ? room.learned : late ? 'You ran out of time. Someone else got the job.' : B.why;
   $('real').textContent = won || late || room ? `${room.place}, ${room.id}. ${room.real}` : `For real: ${B.real}`; $('note').hidden = !!(won || late); $('keep').hidden = !!(won || late);
   if (!won && !late) drawNote($('note'), S, months(S.t));
   fatal = null; $('blame').hidden = true; if (!won && mode !== 'demo' && over !== 'retired') { fatal = autopsy(S, S.c); if (fatal) { $('blame').hidden = false; $('blame').firstElementChild.textContent = `${MONTHS[fatal.from % 12]}, year ${Math.floor(fatal.from / 12) + 1}: ${did(fatal)}. Without it you last ${months(fatal.gain)} longer.`; } }
@@ -106,7 +106,7 @@ function place() {
   const w = L.wheel, r = w.r * 1.24, k = $('up').offsetWidth, low = innerHeight < 480; px('wheel', w.x - r, w.y - r, 2 * r, 2 * r);
   if (L.tall) { px('down', w.x - r - k - 2, w.y - k / 2); px('up', w.x + r + 2, w.y - k / 2); px('line', 14, 62); px('when', 14, 64); px('made', 14, 92); px('room', 14, 92); px('paper', 14, L.town.y + L.town.h * 0.62); px('rules', L.tanks[0].x - 4, L.tanks[0].y + L.tanks[0].h + 9); }
   else { px('down', w.x - w.r - k / 2, w.y + r + 2); px('up', Math.min(w.x + w.r - k / 2, innerWidth - k - 6), w.y + r + 2); px('line', low ? 14 : L.x0 - 6, low ? 12 : 20); px('when', low ? 14 : L.x0, low ? 14 : 30); px('made', low ? 14 : L.x0, (low ? 12 : 30) + Math.max(27, innerWidth * 0.028)); px('room', low ? 14 : L.x0, (low ? 12 : 34) + Math.max(27, innerWidth * 0.028)); px('paper', 16, innerHeight * 0.6); L.tanks[0].w > 185 ? px('rules', L.tanks[0].x + L.tanks[0].w - $('rules').offsetWidth, L.tanks[0].y - 37) : px('rules', L.tanks[0].x - 2, L.tanks[0].y + L.tanks[0].h + (low ? 4 : 10)); $('down').style.zIndex = $('up').style.zIndex = 2; }
-  const b = L.tanks[2]; px('bell', L.tall ? b.x - 40 : b.x + b.w / 2 - 84, b.y - (L.tall ? 62 : 68));
+  const b = L.tanks[2]; px('bell', L.tall ? innerWidth - 168 : b.x + b.w / 2 - 84, L.tall ? 62 : b.y - 68);
 }
 function moveTap() { const L = scene.L, s = L.tap, x = V.tapX, y = L.rail, el = $('tap').style; el.left = x - 98 * s + 'px'; el.top = y - 8 * s + 'px'; el.width = 124 * s + 'px'; el.height = 112 * s + 'px'; const k = $('up').offsetWidth; $('less').style.left = $('more').style.left = Math.min(x + 28 * s, innerWidth - k - 4) + 'px'; if (L.tall) { $('less').style.left = x - k - 24 * s + 'px'; $('more').style.left = Math.min(x + 24 * s, innerWidth - k - 3) + 'px'; $('less').style.top = $('more').style.top = L.spout - 8 + 'px'; } else { $('more').style.top = y + 6 * s + 'px'; $('less').style.top = y + 6 * s + k + 5 + 'px'; } }
 
