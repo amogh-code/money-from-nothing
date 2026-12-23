@@ -1,0 +1,10 @@
+{
+  "name": "money-from-nothing",
+  "private": true,
+  "type": "module",
+  "description": "Run a central bank until something breaks.",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "test:browser": "node test/browser.mjs"
+  }
+}
